@@ -1,25 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, monospace;
+  --color-neon-green: #32f05a;
+  --color-neon-red: #ff4658;
+  --color-neon-blue: #3895ff;
+  --color-neon-amber: #ffad42;
 }
 
-/* Smooth transitions for mode toggle */
-* {
-  transition-property: background-color, border-color, color;
-  transition-duration: 150ms;
-  transition-timing-function: ease-out;
-}
-
-/* Override for elements that need instant transitions */
-button,
-a,
-input {
-  transition-duration: 100ms;
-}
-
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -37,8 +26,25 @@ input {
   background: #71717a;
 }
 
-/* Number input arrows */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   opacity: 1;
+}
+
+body {
+  color: #e7edf7;
+  background:
+    radial-gradient(800px 460px at 18% 0%, rgba(0, 77, 165, 0.18), transparent 70%),
+    #030811;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+.odds-grid {
+  background:
+    radial-gradient(800px 460px at 18% 0%, rgba(0, 77, 165, 0.18), transparent 70%),
+    #030811;
 }

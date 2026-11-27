@@ -1,7 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routers.scenarios import router
+from routers.math import router as math_router
+from routers.scenarios import router as scenarios_router
 
 app = FastAPI(
     title="What Are The Odds API",
@@ -19,7 +20,8 @@ app.add_middleware(
 )
 
 # Register API routes
-app.include_router(router)
+app.include_router(scenarios_router)
+app.include_router(math_router)
 
 
 @app.get("/health")

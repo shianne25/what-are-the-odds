@@ -44,15 +44,15 @@ export default function Simulator({
 
   return (
     <div
-      className={`rounded-xl border p-5 transition-all ${
+      className={`rounded border p-4 ${
         isRealityMode
-          ? "border-red-900/50 bg-zinc-950"
-          : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"
+          ? "border-[#6f2732] bg-[#080b12]"
+          : "border-[#123d6d] bg-[#081525]"
       }`}
     >
       <h3
         className={`mb-4 text-sm font-bold uppercase tracking-wider ${
-          isRealityMode ? "text-red-400" : "text-zinc-700 dark:text-zinc-300"
+          isRealityMode ? "text-[#ff5665]" : "text-[#58adff]"
         }`}
       >
         Fast-Forward Simulator — Monte Carlo Bankroll Projection
@@ -86,8 +86,8 @@ export default function Simulator({
           <div
             className={`rounded-lg border-2 px-3 py-2 text-sm font-bold ${
               isRealityMode
-                ? "border-red-900/50 bg-zinc-900 text-red-400"
-                : "border-zinc-300 bg-zinc-50 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                ? "border-[#682832] bg-[#100c14] text-[#ff6674]"
+                : "border-[#164d83] bg-[#071426] text-[#65b7ff]"
             }`}
           >
             {formatPct(winProbability * 100, 1)}
@@ -104,7 +104,7 @@ export default function Simulator({
             ? "cursor-not-allowed bg-zinc-700 text-zinc-400"
             : isRealityMode
             ? "bg-red-600 text-white hover:bg-red-500 active:scale-[0.98]"
-            : "bg-blue-600 text-white hover:bg-blue-500 active:scale-[0.98]"
+            : "bg-[#178a36] text-white hover:bg-[#1fa844] active:scale-[0.98]"
         }`}
       >
         {isRunning ? "Running..." : `Run ${numSimulations.toLocaleString()} Simulations`}

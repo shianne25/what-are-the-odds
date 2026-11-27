@@ -1,8 +1,8 @@
 [
   {
     "id": "lakers-warriors",
-    "title": "The Superstar Trap",
-    "subtitle": "Pre-boosted parlay featuring LeBron, Curry & AD",
+    "title": "LAL vs GSW",
+    "subtitle": "Illustrative player props and moneyline markets",
     "matchup": "Los Angeles Lakers @ Golden State Warriors",
     "homeTeam": "Golden State Warriors",
     "awayTeam": "Los Angeles Lakers",
@@ -69,8 +69,8 @@
   },
   {
     "id": "celtics-knicks",
-    "title": "The Garbage-Time Blowout",
-    "subtitle": "High-scoring props that never had a chance",
+    "title": "BOS vs NYK",
+    "subtitle": "Illustrative player props and spread markets",
     "matchup": "Boston Celtics @ New York Knicks",
     "homeTeam": "New York Knicks",
     "awayTeam": "Boston Celtics",
@@ -137,8 +137,8 @@
   },
   {
     "id": "nuggets-bucks",
-    "title": "The 'No-Sweat' First Bet Trap",
-    "subtitle": "Deposit $50, Get $200 in Bonus Bets",
+    "title": "DEN vs MIL",
+    "subtitle": "Illustrative player props and moneyline markets",
     "matchup": "Denver Nuggets @ Milwaukee Bucks",
     "homeTeam": "Milwaukee Bucks",
     "awayTeam": "Denver Nuggets",

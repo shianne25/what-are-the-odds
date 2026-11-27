@@ -21,30 +21,39 @@ export default function BetBuilder({
   onClear,
 }: BetBuilderProps) {
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <section className={`overflow-hidden rounded border ${
+      isRealityMode ? "border-[#53252d] bg-[#080d16]" : "border-[#12345b] bg-[#061426]"
+    }`} aria-labelledby="builder-heading">
       {/* Matchup Header */}
-      <div className="mb-4">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-          <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
-          {scenario.broadcast} · {scenario.date}
+      <header className={`border-b px-4 py-3 ${isRealityMode ? "border-[#3c2028]" : "border-[#12345b]"}`}>
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-[#7789a3]">
+              <span className={`mr-1 inline-block h-1.5 w-1.5 rounded-full ${isRealityMode ? "bg-[#ff4658]" : "bg-[#32f05a] shadow-[0_0_8px_rgba(50,240,90,0.75)]"}`} />
+              Example market <span className="px-1 text-[#59616d]">·</span> {scenario.legs.length} selections
+            </p>
+            <h2 id="builder-heading" className="text-[17px] font-semibold text-[#f1f3f6]">
+              {scenario.matchup}
+            </h2>
+          </div>
+          <div className="text-right">
+            <span className="rounded-sm border border-[#424854] px-2 py-1 text-[10px] font-medium text-[#aeb5c0]">
+              NBA
+            </span>
+          </div>
         </div>
-        <h2 className="mt-1 text-xl font-black text-zinc-900 dark:text-zinc-50">
-          {scenario.matchup}
-        </h2>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">{scenario.title}</p>
+      </header>
+
+      <div className={`flex items-center justify-between border-b px-4 py-2.5 ${isRealityMode ? "border-[#382229] bg-[#14151d]" : "border-[#12345b] bg-[#0a1d34]"}`}>
+        <div>
+          <p className="text-xs font-medium text-[#e2e5ea]">Same-game parlay</p>
+          <p className="mt-0.5 text-[11px] text-[#89919d]">{scenario.subtitle}</p>
+        </div>
+        <span className="text-[10px] text-[#89919d]">ILLUSTRATIVE</span>
       </div>
 
-      {/* Promo Badge */}
-      {!isRealityMode && (
-        <div className="mb-4 rounded-lg bg-green-500/10 border border-green-500/30 px-3 py-2">
-          <span className="text-xs font-bold text-green-600 dark:text-green-400">
-            {scenario.promoBadge}
-          </span>
-        </div>
-      )}
-
       {/* Prop List */}
-      <div className="space-y-2">
+      <div className="px-3 pt-2">
         {scenario.legs.map((leg) => (
           <PropItem
             key={leg.id}
@@ -56,22 +65,26 @@ export default function BetBuilder({
         ))}
       </div>
 
-      {/* Quick Actions */}
-      <div className="mt-4 flex gap-2">
-        <button
-          onClick={onSelectAll}
-          className="flex-1 rounded-lg border border-zinc-300 px-3 py-1.5 text-xs font-semibold text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800"
-        >
-          Select All
-        </button>
-        <button
-          onClick={onClear}
-          className="flex-1 rounded-lg border border-zinc-300 px-3 py-1.5 text-xs font-semibold text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800"
-        >
-          Clear
-        </button>
+      <div className={`mx-3 mb-3 mt-2 flex items-center justify-between border-t pt-3 ${isRealityMode ? "border-[#382229]" : "border-[#12345b]"}`}>
+        <span className={`text-xs font-medium ${isRealityMode ? "text-[#ff6b76]" : "text-[#38f05c]"}`}>
+          {activeLegIds.length} selected
+        </span>
+        <div className="flex gap-2">
+          <button
+            onClick={onSelectAll}
+            className="rounded-sm border border-[#31e852] bg-[#20c944] px-4 py-2 text-xs font-extrabold text-[#03100a] shadow-[0_0_16px_rgba(50,240,90,0.22)] hover:bg-[#39f05a]"
+          >
+            Add all picks
+          </button>
+          <button
+            onClick={onClear}
+            className="rounded border border-[#315174] bg-[#0d2947] px-3 py-1.5 text-xs text-[#c8ddf5] hover:bg-[#12385e]"
+          >
+            Clear
+          </button>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -86,93 +99,48 @@ interface PropItemProps {
 
 function PropItem({ leg, isSelected, isRealityMode, onToggle }: PropItemProps) {
   const implied = impliedProbability(leg.odds);
-
-  if (isRealityMode) {
-    return (
-      <button
-        onClick={onToggle}
-        className={`w-full rounded-lg border-2 p-3 text-left transition-all ${
-          isSelected
-            ? "border-red-600 bg-red-950/20 dark:bg-red-950/30"
-            : "border-zinc-200 bg-zinc-50 hover:border-red-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-red-800"
-        }`}
-      >
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-sm text-zinc-900 dark:text-zinc-100">
-                {leg.player}
-              </span>
-              <span className="rounded bg-zinc-200 px-1.5 py-0.5 text-[10px] font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
-                {leg.team}
-              </span>
-            </div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              {leg.prop} ({leg.line})
-            </p>
-            <div className="mt-1.5 space-y-0.5">
-              <p className="text-[11px] text-red-500">
-                Implied Prob: {formatPct(implied * 100)} vs True:{" "}
-                {formatPct(leg.trueProb * 100)}
-              </p>
-              {leg.correlationNote && (
-                <p className="text-[11px] text-amber-600 dark:text-amber-400">
-                  {leg.correlationNote}
-                </p>
-              )}
-            </div>
-          </div>
-          <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 border-red-600">
-            {isSelected && <span className="text-xs font-black text-red-600">X</span>}
-          </div>
-        </div>
-      </button>
-    );
-  }
-
-  // Sportsbook Mode
   return (
     <button
       onClick={onToggle}
-      className={`w-full rounded-lg border-2 p-3 text-left transition-all ${
-        isSelected
-          ? "border-green-500 bg-green-500/10 shadow-md shadow-green-500/10"
-          : "border-zinc-200 bg-white hover:border-green-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-green-800"
+      aria-pressed={isSelected}
+      className={`flex w-full items-center justify-between gap-3 border-b px-2 py-3 text-left ${
+        isRealityMode && isSelected
+          ? "border-[#632831] bg-[#26151b]"
+          : isSelected
+            ? "border-[#145aa0] bg-[#0d2948]"
+            : isRealityMode
+              ? "border-[#29212a] hover:bg-[#15131b]"
+              : "border-[#102b49] hover:bg-[#0b1d32]"
       }`}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="font-bold text-sm text-zinc-900 dark:text-zinc-100">
-              {leg.player}
+      <span className="flex min-w-0 items-center gap-2.5">
+        <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+          isSelected
+            ? isRealityMode ? "border-[#ff4658] bg-[#ff4658]" : "border-[#32f05a] bg-[#32f05a] shadow-[0_0_9px_rgba(50,240,90,0.55)]"
+            : "border-[#53627a]"
+        }`}>
+          {isSelected && <span className="h-1.5 w-1.5 rounded-full bg-[#15181e]" />}
+        </span>
+        <span className="min-w-0">
+          <span className="flex items-center gap-1.5">
+            <span className="truncate text-[13px] font-medium text-[#e5e8ed]">{leg.player}</span>
+            <span className="text-[10px] text-[#858d98]">{leg.team}</span>
+          </span>
+          <span className="mt-0.5 block truncate text-xs text-[#9ba3af]">{leg.prop}</span>
+          {isRealityMode && (
+            <span className="mt-1 block text-[10px] text-[#b47b80]">
+              Implied {formatPct(implied * 100)} <span className="px-1">·</span> Estimated {formatPct(leg.trueProb * 100)}
             </span>
-            <span className="rounded bg-green-500/20 px-1.5 py-0.5 text-[10px] font-bold text-green-700 dark:text-green-400">
-              {formatOdds(leg.odds)}
-            </span>
-          </div>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            {leg.prop} ({leg.line})
-          </p>
-          {leg.category === "points" && (
-            <p className="mt-0.5 text-[10px] text-green-600 dark:text-green-500">
-              Trending: 72% of bets on Over
-            </p>
           )}
-        </div>
-        <div
-          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 ${
-            isSelected
-              ? "border-green-500 bg-green-500"
-              : "border-zinc-300 dark:border-zinc-700"
-          }`}
-        >
-          {isSelected && (
-            <svg className="h-3 w-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          )}
-        </div>
-      </div>
+        </span>
+      </span>
+      <span className={`min-w-[66px] shrink-0 rounded-sm border px-3 py-2 text-center text-xs font-semibold ${
+        isRealityMode
+          ? "border-[#71303a] bg-[#351820] text-[#ff7480]"
+          : "border-[#14589a] bg-[#0b3765] text-[#72bdff]"
+      }`}>
+        {formatOdds(leg.odds)}
+      </span>
     </button>
   );
 }

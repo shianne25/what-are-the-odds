@@ -37,9 +37,41 @@ def test_scenario_not_found():
     assert response.status_code == 404
 
 
+def test_compute_parlay_math_success():
+    response = client.post(
+        "/api/scenarios/lakers-warriors/math",
+        json={"leg_ids": ["lal-lal-james-pts", "gsw-curry-3pt"], "wager": 25.0},
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["scenario_id"] == "lakers-warriors"
+    assert data["leg_count"] == 2
+    assert len(data["selected_leg_ids"]) == 2
+    assert data["expected_value"] < 0  # sportsbook edge
+
+
+def test_compute_parlay_math_scenario_not_found():
+    response = client.post(
+        "/api/scenarios/does-not-exist/math",
+        json={"leg_ids": ["lal-lal-james-pts"]},
+    )
+    assert response.status_code == 404
+
+
+def test_compute_parlay_math_no_valid_legs():
+    response = client.post(
+        "/api/scenarios/lakers-warriors/math",
+        json={"leg_ids": ["not-a-real-leg"], "wager": 25.0},
+    )
+    assert response.status_code == 400
+
+
 if __name__ == "__main__":
     test_health_check()
     test_list_scenarios()
     test_get_single_scenario()
     test_scenario_not_found()
+    test_compute_parlay_math_success()
+    test_compute_parlay_math_scenario_not_found()
+    test_compute_parlay_math_no_valid_legs()
     print("ALL TESTS PASSED")
